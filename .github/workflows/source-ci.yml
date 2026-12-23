@@ -75,7 +75,9 @@ jobs:
           pnpm test:soak
           pnpm test:failure-baseline
           pnpm audit:secrets
-          pnpm audit:advisories
+          # Report only: maintenance ended (D-083) and dependencies stay as
+          # published in 0.6.6, so new advisories are expected and not fixed.
+          pnpm audit:advisories || echo "::warning::Known advisories exist in the unmaintained dependency tree (D-083)."
           pnpm audit:supply-chain
           pnpm verify:versions
           pnpm verify:identity
