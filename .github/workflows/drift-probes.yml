@@ -14,14 +14,10 @@ name: Drift probes
 #     for four releases.
 #   - `pi-ai` knew 27 models while the provider served 37.
 #
-# Running daily rather than on every push is deliberate: these probes are
-# event-driven with respect to the outside world, not to our commits.
+# Penglai is no longer maintained (D-083), so the daily schedule was removed.
+# The probes can still be run by hand.
 
 on:
-  schedule:
-    # 01:17 UTC daily. Off the hour so it does not queue behind the many jobs
-    # that start at :00.
-    - cron: "17 1 * * *"
   workflow_dispatch:
 
 permissions:

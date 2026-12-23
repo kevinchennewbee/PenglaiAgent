@@ -1,235 +1,143 @@
 <p align="center">
-  <img src="website/art/readme-hero-060.png" width="100%" alt="Penglai 蓬莱: DeepSeek Harness, on your computer">
+  <img src="website/art/readme-hero-060.png" width="100%" alt="Penglai 蓬莱">
 </p>
 
 # Penglai · 蓬莱
 
-Your own AI workspace, ready to install.
+> [!IMPORTANT]
+> **蓬莱已于 2026 年 12 月 23 日停止维护。** 0.6.6 是最后一个版本，不再提供更新、安全修复和技术支持。正在使用的朋友请看[迁移与卸载](#迁移与卸载)。
+>
+> **Penglai is no longer maintained as of December 23, 2026.** 0.6.6 is the final release. If you still use it, see [Moving on](#moving-on).
 
-[English](#english) · [中文](#中文) · [Website](https://penglai.pages.dev) · [中文网站](https://penglai.pages.dev/zh/) · [Security](SECURITY.md)
-
-**Penglai 0.6.6 is the current public release.** It packages the exact official
-[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
-`0.1.7-alpha.2` cohort for Apple Silicon, Windows x64, and UnionTech UOS 20
-LoongArch. The non-Office first-party plugins, including IM, Budget, and
-Companion, were adapted to this official core.
-Memory and Mobile Messaging are installed on a fresh profile; messaging channels
-remain inert until you connect them. ASR and MOSS-TTS are bundled but default
-off. Budget and Companion are bundled but default off. Office/PDF and
-LibreOffice are excluded from the 0.6.6 product runtime.
-
-[Download 0.6.6](https://github.com/kevinchennewbee/PenglaiAgent/releases/tag/v0.6.6)
-· [Release notes](docs/RELEASE_NOTES_0.6.6.md)
-· [Publication manifest](docs/PUBLICATION_MANIFEST_0.6.6.md)
-· [Security](SECURITY.md)
-
-The immutable release was built from
-`519a24be3702257bc7b0e0230d19fe3affd0a31b`. The complete ten-asset Release,
-SHA-256 digests, updater signature, installer signatures, and public-byte
-readback all passed before this README was updated.
-
-<p align="center">
-  <img src="website/shots/0.5.5/welcome.png" width="78%" alt="Penglai first-run welcome">
-</p>
-<p align="center"><sub>Installed 0.5.5 first-run screen, kept as a historical UI reference.</sub></p>
-
-<a id="english"></a>
-
-## English
-
-### One official DSH core
-
-Penglai is a desktop distribution of DeepSeek Harness. DSH remains the one
-agent core: it owns models, tools, approvals, Workspaces, Sessions, turns, and
-the conversation. Penglai supplies native installers, guided first launch,
-local paths, lifecycle supervision, an updater you approve, and a bounded set
-of first-party integrations.
-
-0.6.6 uses official DSH `0.1.7-alpha.2`, tag `dsh-v0.1.7-alpha.2`, commit
-`00102833dfaee1da9f48a3a8eae9d34005a75218`, and the fixed 323-package source
-cohort. There is no parallel Penglai agent runtime.
-
-### What is included
-
-| Surface | Fresh profile | Notes |
-| --- | --- | --- |
-| Official DSH plugin manager / Penglai Center | On | Sole mutable profile package-management backend; application-owned Node/pnpm |
-| Penglai Memory | On | Workspace-scoped project memory; Owner may disable it without deleting package/data |
-| Mobile Messaging | On, unconfigured | Weixin, Feishu, DingTalk, WeCom, QQ, Slack, Telegram, Discord; adapters/accounts remain inert until connected |
-| Speech Recognition | Off | Local SenseVoice transcription; model assets are pinned downloads |
-| Voice Generation | Off | Local MOSS-TTS on supported Mac/Windows systems; unavailable on UOS LoongArch |
-| Budget | Off | Workspace-bounded views and actions; explicit enablement |
-| Companion | Off | Proactive actions remain bounded by the official Session and user permissions |
-
-Office/PDF and LibreOffice are intentionally excluded from 0.6.6. Attachments
-and other tool surfaces remain those provided by the exact
-DSH runtime; Penglai does not claim a separate Office plugin in this release.
-
-Memory follows the Workspace you chose. One project cannot quietly search
-another. Personal memory is a separate explicit choice.
-
-<p align="center">
-  <img src="website/shots/0.5.5/plugin-center.png" width="48%" alt="Historical Penglai Plugin Center UI">
-  <img src="website/shots/0.5.5/memory.png" width="48%" alt="Historical Penglai Memory UI">
-</p>
-<p align="center"><sub>Installed 0.5.5 screens kept as UI references; they are not 0.6.6 screenshots.</sub></p>
-
-### Download 0.6.6
-
-GitHub Releases is the authoritative source. Verify downloads against
-`SHA256SUMS` on the immutable
-[`v0.6.6` release](https://github.com/kevinchennewbee/PenglaiAgent/releases/tag/v0.6.6).
-All three installers were built from source
-`519a24be3702257bc7b0e0230d19fe3affd0a31b`.
-
-#### Apple Silicon, macOS 13+
-
-[`Penglai_0.6.6_macos_aarch64.dmg`](https://github.com/kevinchennewbee/PenglaiAgent/releases/download/v0.6.6/Penglai_0.6.6_macos_aarch64.dmg)
-
-283,439,892 bytes · SHA-256
-`67bc660b3d5befd5bee202a7c4025bbac2e6340761b666737e5be43e696da12c`
-
-#### Windows 10+ x64
-
-[`Penglai_0.6.6_windows_x64_setup.exe`](https://github.com/kevinchennewbee/PenglaiAgent/releases/download/v0.6.6/Penglai_0.6.6_windows_x64_setup.exe)
-
-365,164,936 bytes · SHA-256
-`8a2a801e1b1bb11a0ab4681a6165908dbef37d47f321ee443a7ffebc922042f8`
-
-#### UnionTech UOS 20 LoongArch
-
-[`Penglai_0.6.6_uos_loong64.deb`](https://github.com/kevinchennewbee/PenglaiAgent/releases/download/v0.6.6/Penglai_0.6.6_uos_loong64.deb)
-
-282,171,212 bytes · SHA-256
-`0c83c89a579112bb644b8ae472fda0ab5ce3eb05829cb158f09c526c70c9c406`
-
-### What was actually validated
-
-The same clean source SHA passed Source CI and the exact three-target native
-aggregate.
-
-- Apple Silicon: exact DMG, closure/artifact/profile validation, full installed
-  onboarding suite, welcome/process smoke, first-party plugin compatibility,
-  fresh install → restart → default uninstall.
-- Windows x64: exact NSIS installer, closure/artifact/fuses/signing, profile
-  matrix, Simplified Chinese installer UI, full installed onboarding suite,
-  first-party plugin compatibility, fresh install → restart → default uninstall.
-- UOS LoongArch: exact `.deb`, package identity, ABI, runtime, architecture and
-  full closure verification.
-- Mac and Windows: installed upgrades from immutable 0.6.3 and 0.6.5 to 0.6.6,
-  with original user data preserved.
-- Production dependency advisory audit, secret scan, supply-chain checks, DSH
-  cohort verification, draft ten-asset readback, updater signature, installer
-  signatures, and immutable public-byte readback all passed.
-
-Explicitly **not** claimed as PASS:
-
-- Two-hour installed soak: `OWNER_EXCLUDED`.
-- Native UOS machine acceptance (install/start/UI/file picker/sleep-resume/model
-  conversation): `OWNER_POST_RELEASE`.
-- Optional private-account IM/iMessage live delivery: not part of publication acceptance.
-- macOS notarization and Windows Authenticode are not present.
-
-### Security and lifecycle notes
-
-- There is no Penglai account, Penglai telemetry backend, or cloud memory
-  service. Model requests still send task context to the provider you choose.
-- Credentials live in app-private DSH YAML; this is not Keychain or hardware
-  isolation.
-- The canonical DSH session-log/upload path is disabled by the Penglai profile.
-- The exact official DSH alpha.2 plugin manager is the sole package-management
-  backend. Package installation and build-script approval are separate trust
-  actions. Plugins share the local DSH process.
-- macOS is ad-hoc signed and not notarized. Windows has no Authenticode. Do not
-  disable system security to install.
-- Default uninstall removes the app/cache while preserving user data and external Workspaces.
-
-### Build and contribute
-
-This repository uses Node `22.23.2` and pnpm `11.11.0`.
-
-```bash
-corepack enable
-pnpm install --frozen-lockfile
-pnpm fetch:mnemon-assets
-pnpm typecheck
-pnpm test:unit
-pnpm test:contract
-pnpm test:integration
-pnpm test:e2e
-pnpm test:security
-pnpm verify:contracts
-pnpm verify:dependencies
-pnpm audit:secrets
-pnpm audit:advisories
-```
-
-Native packages must be built on their matching hosts. Start with
-[CONTRIBUTING.md](CONTRIBUTING.md), and give an AI coding tool
-[AGENTS.md](AGENTS.md) before it works in this repository.
-
-Penglai is created and maintained by
-[Kevin Chen / 陈克文](https://github.com/kevinchennewbee). It is built with
-DeepSeek Harness, Electron, Node.js, TypeScript, pnpm, SenseVoice,
-sherpa-onnx, MOSS-TTS-Nano, Mnemon, Lark SDK, openclaw-weixin, and the work of
-many contributors. Every dependency keeps its own license.
+[中文](#中文) · [English](#english) · [最后版本 / Final release](https://github.com/kevinchennewbee/PenglaiAgent/releases/tag/v0.6.6)
 
 <a id="中文"></a>
 
 ## 中文
 
-### 认识一下蓬莱
+### 蓬莱是什么
 
-蓬莱是 DeepSeek Harness 的桌面发行版。DSH 始终是唯一 Agent 核心，负责模型、工具、
-审批、Workspace、Session、Turn 和会话；蓬莱负责原生安装包、首次引导、本地目录、
-进程生命周期、需要你确认的更新，以及一组边界明确的第一方集成。
+蓬莱想让不懂终端的人，也能在自己的电脑上装好一个 AI Agent，并用微信、飞书叫得动它。
 
-0.6.6 固定官方 DSH `0.1.7-alpha.2`，tag `dsh-v0.1.7-alpha.2`，commit
-`00102833dfaee1da9f48a3a8eae9d34005a75218`，并锁定 323 个源码 cohort 包。
+它最早是一个自托管的个人助手，从 0.5.0 起改为
+[DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek-harness)的桌面发行版：
+DSH 负责 Agent 本身，蓬莱负责安装包、首次引导、更新、记忆、消息通道和本地语音。
 
-全新 profile 中，记忆和消息插件已经安装并 active；消息通道与账号仍保持未配置，
-只有你连接后才真正工作。ASR 与 MOSS-TTS 默认关闭，模型权重另行按固定版本下载。
-记忆可以由 Owner 关闭而不删除插件包或数据。预算和主动陪伴随包提供、默认关闭；
-Office/PDF 与 LibreOffice 不属于 0.6.6 产品运行闭包。
+### 为什么停下来
 
-### 下载 0.6.6
+2026 年 9 月 23 日，蓬莱发布了 0.6.6。9 月 29 日，DeepSeek 发布了官方桌面版。
 
-权威公开版是不可变
-[`v0.6.6`](https://github.com/kevinchennewbee/PenglaiAgent/releases/tag/v0.6.6)。
-三个安装包都来自同一源码
-`519a24be3702257bc7b0e0230d19fe3affd0a31b`，请使用 Release 页的
-`SHA256SUMS` 核对下载文件。
+官方现在有自己的安装包和插件管理，也在做语音和飞书连接。蓬莱想补的那一段路，大部分已经有人在走，
+而且比一个人维护得更快。继续维护，只会让用户停在一个更新更慢的版本上。
 
-- [Apple 芯片安装包](https://github.com/kevinchennewbee/PenglaiAgent/releases/download/v0.6.6/Penglai_0.6.6_macos_aarch64.dmg) — 283,439,892 bytes — `67bc660b3d5befd5bee202a7c4025bbac2e6340761b666737e5be43e696da12c`
-- [Windows x64 安装包](https://github.com/kevinchennewbee/PenglaiAgent/releases/download/v0.6.6/Penglai_0.6.6_windows_x64_setup.exe) — 365,164,936 bytes — `8a2a801e1b1bb11a0ab4681a6165908dbef37d47f321ee443a7ffebc922042f8`
-- [统信 UOS 20 龙芯安装包](https://github.com/kevinchennewbee/PenglaiAgent/releases/download/v0.6.6/Penglai_0.6.6_uos_loong64.deb) — 282,171,212 bytes — `0c83c89a579112bb644b8ae472fda0ab5ce3eb05829cb158f09c526c70c9c406`
+<a id="迁移与卸载"></a>
 
-### 本版真实验收边界
+### 迁移与卸载
 
-- Apple 芯片：DMG、closure/artifact/profile、完整安装态引导、welcome/process、第一方插件兼容，以及全新安装 → 重启 → 默认卸载全部通过。
-- Windows x64：NSIS、closure/artifact/fuses/signing、完整 profile matrix、简体中文安装器 UI、完整安装态引导、第一方插件兼容，以及全新安装 → 重启 → 默认卸载全部通过。
-- UOS 龙芯：`.deb` 身份、ABI、运行时、架构与完整闭包验证通过。
-- Mac 与 Windows：从不可变 0.6.3、0.6.5 安装版升级到 0.6.6，原有用户数据保留通过。
-- secret/advisory/supply-chain、DSH cohort、十附件 draft 回读、更新签名、安装器签名与正式发布后的不可变公网字节回读全部通过。
+**建议不要继续长期使用 0.6.6。** 它内置的 Electron 43.6.0 和 DSH `0.1.7-alpha.2` 不会再得到更新。
 
-明确**不宣称 PASS**：
+1. **换到仍在维护的软件。** Apple 芯片 Mac 和 Windows 用户可以使用
+   [DeepSeek Harness 官方版本](https://github.com/deepseek-ai/deepseek-harness)。
+   蓬莱的会话、记忆和设置能否直接导入官方版，**没有验证过**。
+2. **先备份。** 退出蓬莱，再复制下面的数据目录。备份里有 API Key 等凭据，不要发给别人。
+   - macOS：`~/Library/Application Support/Penglai/`
+   - Windows：`%LOCALAPPDATA%\Penglai\`
+3. **卸载。** 默认卸载只移除应用和缓存，会保留用户数据和你自己的 Workspace。确认不再需要后，再手动删除数据目录。
+4. **收回权限。** 到模型平台作废给蓬莱用过的 API Key，并在微信、飞书等平台解除机器人授权。
 
-- 两小时安装版 soak：`OWNER_EXCLUDED`。
-- UOS 真机安装/启动/UI/文件选择器/休眠恢复/模型会话：`OWNER_POST_RELEASE`。
-- 可选私人账号 IM/iMessage live：不属于本次发布验收。
-- macOS 未公证，Windows 无 Authenticode。
+### 这个仓库还能用来做什么
 
-### 安装前值得知道
+代码按 [MIT 许可](LICENSE)保留，欢迎阅读、借用和 fork。fork 请换一个名称和图标，避免用户误以为是官方续作。
 
-- 没有蓬莱账号、蓬莱遥测后台或云端记忆同步；模型请求仍会把任务所需上下文发给你选择的模型供应商。
-- 凭据保存在应用私有的 DSH YAML 中，不是 Keychain，也不是硬件隔离。
-- Penglai profile 默认关闭 canonical DSH session-log/upload。
-- 插件包管理只使用 exact official DSH alpha.2 manager；安装包与批准 build script 是两个独立信任动作。
-- 默认卸载移除应用和缓存，保留用户数据与外部 Workspace。
+可能值得参考的部分：
 
-更多资料：
-[0.6.6 发布说明](docs/RELEASE_NOTES_0.6.6.md) ·
-[0.6.6 发布清单](docs/PUBLICATION_MANIFEST_0.6.6.md) ·
-[产品](docs/PRODUCT.md) · [架构](docs/ARCHITECTURE.md) ·
-[插件中心](docs/PLUGIN_CENTER.md) · [安全说明](SECURITY.md) ·
-[0.6.6 验收增量](docs/0.6.6/ACCEPTANCE_DELTA.md)
+| 目录 | 内容 |
+| --- | --- |
+| [`packages/im`](packages/im) 与 `packages/channel-*` | 微信、飞书、钉钉等聊天平台的接入 |
+| [`packages/memory`](packages/memory) | 按 Workspace 隔离的记忆 |
+| [`packages/asr`](packages/asr)、[`packages/moss-tts`](packages/moss-tts) | 本地语音识别与语音合成 |
+| [`scripts`](scripts) | 安装包的构建、签名和发布后校验 |
+| [`docs/decisions.md`](docs/decisions.md) | 每个重要决定和当时的理由 |
+
+issue 和 PR 不再处理，安全报告也不再有人查看。
+
+### 学到的三件事
+
+1. **不要把对外部世界的假设写死。** 微信连接连续八个版本不可用，辅助更新连续四个版本失效，都是因为外面变了，而代码以为没变。
+2. **能安装，不等于有人用。** 我们花了很多力气证明安装包可信，却很少去问用户第二天还会不会打开它。
+3. **个人项目不必和平台走同一条路。** 平台会补上安装和界面，个人更适合做平台不会为之停下来的那一小块。
+
+谢谢每一个下载、试用和反馈过蓬莱的人。
+
+<a id="english"></a>
+
+## English
+
+### What Penglai was
+
+Penglai set out to let people who don't use a terminal install an AI agent on
+their own computer and reach it from the chat apps they already had.
+
+It began as a self-hosted personal assistant. From 0.5.0 it became a desktop
+distribution of [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness):
+DSH was the agent, and Penglai supplied installers, guided setup, updates,
+memory, messaging channels and local voice.
+
+### Why it stopped
+
+Penglai 0.6.6 shipped on September 23, 2026. DeepSeek released its official
+desktop app on September 29. The official project now has its own installers and
+plugin manager, and is building voice input and a Feishu connector. Most of the
+gap Penglai filled is being closed, faster than one maintainer can follow.
+
+<a id="moving-on"></a>
+
+### Moving on
+
+**Long-term use of 0.6.6 is not recommended.** Its bundled Electron 43.6.0 and
+DSH `0.1.7-alpha.2` will not be updated.
+
+1. **Switch to maintained software.** On Apple silicon and Windows, use the
+   [official DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).
+   Importing Penglai sessions, memory or settings into it has **not been tested**.
+2. **Back up first.** Quit Penglai, then copy `~/Library/Application Support/Penglai/`
+   on macOS or `%LOCALAPPDATA%\Penglai\` on Windows. These folders contain
+   credentials; keep them private.
+3. **Uninstall.** The default uninstall removes the app and cache but keeps user
+   data and your Workspaces. Delete the data folder yourself once you no longer need it.
+4. **Revoke access.** Revoke the API keys you gave Penglai and remove its bot
+   authorizations in Weixin, Feishu and other chat platforms.
+
+### Reusing the code
+
+The source stays available under the [MIT license](LICENSE). Forks are welcome;
+please use a different name and logo. Third-party dependencies keep their own
+licenses. Issues, pull requests and security reports are no longer monitored.
+
+To build from source, use Node `22.23.2` and pnpm `11.11.0`, and start with
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## 最后版本存档 / Final release archive
+
+仅供存档和校验，不建议新用户安装。For the record and for verification only; not recommended for new installs.
+
+[Penglai 0.6.6](https://github.com/kevinchennewbee/PenglaiAgent/releases/tag/v0.6.6)
+was built from `519a24be3702257bc7b0e0230d19fe3affd0a31b`.
+
+| Platform | File | Bytes | SHA-256 |
+| --- | --- | --- | --- |
+| Apple silicon, macOS 13+ | [`Penglai_0.6.6_macos_aarch64.dmg`](https://github.com/kevinchennewbee/PenglaiAgent/releases/download/v0.6.6/Penglai_0.6.6_macos_aarch64.dmg) | 283,439,892 | `67bc660b3d5befd5bee202a7c4025bbac2e6340761b666737e5be43e696da12c` |
+| Windows 10+ x64 | [`Penglai_0.6.6_windows_x64_setup.exe`](https://github.com/kevinchennewbee/PenglaiAgent/releases/download/v0.6.6/Penglai_0.6.6_windows_x64_setup.exe) | 365,164,936 | `8a2a801e1b1bb11a0ab4681a6165908dbef37d47f321ee443a7ffebc922042f8` |
+| UnionTech UOS 20 LoongArch | [`Penglai_0.6.6_uos_loong64.deb`](https://github.com/kevinchennewbee/PenglaiAgent/releases/download/v0.6.6/Penglai_0.6.6_uos_loong64.deb) | 282,171,212 | `0c83c89a579112bb644b8ae472fda0ab5ce3eb05829cb158f09c526c70c9c406` |
+
+这个版本不包含 Office/PDF 功能，也不附带 LibreOffice。macOS 安装包未经公证，Windows 安装包没有 Authenticode 签名，UOS 版本没有做过真机验收。
+This version excludes Office/PDF features and LibreOffice. The macOS build is not notarized, the Windows build has no Authenticode signature, and the UOS build was never accepted on a real machine.
+
+[发布说明 / Release notes](docs/RELEASE_NOTES_0.6.6.md) ·
+[发布清单 / Publication manifest](docs/PUBLICATION_MANIFEST_0.6.6.md) ·
+[安全说明 / Security](SECURITY.md)
+
+---
+
+Created by [Kevin Chen / 陈克文](https://github.com/kevinchennewbee), June to September 2026.
+Built with DeepSeek Harness, Electron, SenseVoice, sherpa-onnx, MOSS-TTS-Nano, Mnemon, Lark SDK, openclaw-weixin and the work of many contributors. Early versions were built on [GenericAgent](https://github.com/lsdefine/GenericAgent).

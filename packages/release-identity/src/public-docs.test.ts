@@ -212,7 +212,11 @@ test("published README, website and security match the current observed manifest
   assert.ok(security.includes(`${PRODUCT_VERSION} | Current immutable public release`));
   assert.ok(security.includes(PINNED_DSH));
   assert.match(security, /Eight platforms have connection entries/);
-  assert.match(security, /security\/advisories\/new/);
+  // Maintenance ended on 2026-12-23 (D-083). Every public entry point must say
+  // so, and none may still invite reports that nobody reads.
+  assert.match(security, /no longer maintained/);
+  assert.doesNotMatch(security, /security\/advisories\/new/);
+  for (const content of [readme, ...pages]) assert.match(content, /no longer maintained|停止维护/);
   assert.doesNotMatch([readme, ...pages, security].join("\n"), /two-hour installed soak remain|两小时安装版稳定运行仍/);
 });
 

@@ -694,6 +694,13 @@
 - Treat `@xmanrui/dsh-im` `v4.25.0` as a source reference, not a runtime dependency. Audit its channel, delivery, prompt-injection and workspace fixes against Penglai's own routing, authorization and idempotency semantics. Do not inherit its new Email/Matrix channels or default-on reasoning traces merely by version matching.
 - Preserve 0.6.5 tag, release assets, docs and public download claims. 0.6.6 publication, native target acceptance, installed behavior and public readback remain `NOT_RUN` until their own evidence exists. Use the current three targets unless an explicit later release decision changes them; do not infer UOS native PASS from package checks.
 
+### D-083 — 停止维护蓬莱，0.6.6 为最后版本
+
+- 日期：2026-12-23。Owner 决定。
+- 决定：停止功能、依赖、安全和支持工作；0.6.6 是最后一个公开版本。代码、tag 和 Release 附件按原样保留。
+- 原因：官方 DSH 已于 2026-09-29 发布桌面版，并有自己的插件管理；个人维护跟不上上游速度，继续发行会让用户停在更旧的版本。
+- 后果：README、SECURITY、网站改为停止维护说明；外部漂移探针取消每日定时，只保留手动运行；漏洞报告不再接收。
+
 ## Superseded
 
 

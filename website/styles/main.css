@@ -644,6 +644,23 @@ html[lang="zh-CN"] h2 {
   word-break: break-all;
 }
 
+.sunset {
+  border-bottom: 1px solid var(--line);
+  background: var(--hall);
+}
+
+.sunset > div {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.4rem 1.4rem 1.5rem;
+}
+
+.sunset strong { color: var(--cinnabar-deep); }
+
+.sunset p { margin: 0 0 0.6rem; }
+
+.sunset p:last-child { margin-bottom: 0; }
+
 .note-panel {
   max-width: 46rem;
   margin: 0 0 1.4rem;
