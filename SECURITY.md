@@ -1,5 +1,14 @@
 # Security Policy
 
+> [!WARNING]
+> **Penglai is no longer maintained (December 23, 2026).** No version receives
+> security fixes, and vulnerability reports are not monitored. "Current" below
+> only means the newest published version. Please migrate and revoke the
+> credentials you gave Penglai; see [README](README.md#moving-on).
+>
+> **蓬莱已于 2026 年 12 月 23 日停止维护。** 所有版本都不再有安全修复，漏洞报告也不再有人查看。
+> 下文的“当前版本”仅指最后发布的版本。请尽快迁移并收回授权，见 [README](README.md#迁移与卸载)。
+
 Penglai 0.6.6 is the current **community-verified** immutable public desktop distribution. It uses the exact official DeepSeek Harness (DSH) `0.1.7-alpha.2` cohort and was built from `519a24be3702257bc7b0e0230d19fe3affd0a31b`. Exact public bytes and validation boundaries are recorded in [`docs/PUBLICATION_MANIFEST_0.6.6.md`](docs/PUBLICATION_MANIFEST_0.6.6.md). The full security contract lives in [`docs/SECURITY.md`](docs/SECURITY.md).
 
 ## Supported versions
@@ -73,19 +82,10 @@ QR payloads, chat bodies, and identities must never appear in Git, logs, diagnos
 
 ## Reporting a vulnerability
 
-Use GitHub's private
-[`Report a vulnerability`](https://github.com/kevinchennewbee/PenglaiAgent/security/advisories/new)
-flow. Do not open a public issue that contains secrets, QR images, chat text,
-owner paths, or updater private keys.
-
-Please include:
-
-- Penglai version and platform (`macos_aarch64`, `macos_x64`, `windows_x64`, or `uos_loong64`)
-- Whether the build is the published package or a later source checkout
-- Reproduction without real API keys or account material
-- Impact on credentials, IM routing, update/uninstall, or Electron hardening
-
-If a real credential may have leaked, rotate it immediately and say so in the report. Do not attach the secret.
+Reports are no longer accepted or monitored, and no fix will be published. If
+you maintain a fork, publish your own reporting channel. If a credential used
+with Penglai may have leaked, revoke it at the provider immediately. Do not
+post secrets, QR images or chat text in a public issue.
 
 ## What this project will not claim
 
@@ -116,5 +116,5 @@ DSH 强制禁用官方遥测管线；模型调用仍会把任务需要的上下�
 供应商。插件与 DSH 共享进程权限，签名目录不是操作系统沙箱。
 
 外部模型与消息账号只报告实际执行的验证，无凭据自动检查不代表真实回复或消息
-送达。WhatsApp 不展示、不支持、不捆绑。发现漏洞请使用上面的私密报告入口，
+送达。WhatsApp 不展示、不支持、不捆绑。项目已停止维护，不再接收漏洞报告；
 不要把密钥、扫码内容、私人消息或本地资料放进公开 issue。

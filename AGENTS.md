@@ -1,5 +1,12 @@
 # Instructions for AI contributors
 
+## Project status
+
+- The Owner ended maintenance on 2026-12-23 (D-083). v0.6.6 is the final
+  release. Do not start features, dependency upgrades or new releases unless
+  the Owner explicitly reopens the project. Existing tags and Release assets
+  stay untouched. The rules below remain as the historical working contract.
+
 ## Repository identity
 
 - This checkout is the public `kevinchennewbee/PenglaiAgent` product repository.

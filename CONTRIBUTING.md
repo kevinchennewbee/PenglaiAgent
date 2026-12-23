@@ -1,5 +1,9 @@
 # Contributing to Penglai
 
+> **Penglai is no longer maintained (December 23, 2026).** Issues and pull
+> requests are not reviewed. The notes below are kept for people building or
+> forking the source.
+
 Penglai is a desktop distribution of official DeepSeek Harness. Follow the
 current `AGENTS.md` and version contract. Commit, push, PR and merge only with
 the user's applicable authorization. Completed releases stay immutable. 0.6.5

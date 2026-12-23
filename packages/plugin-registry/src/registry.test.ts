@@ -314,7 +314,7 @@ test("P51-UPDATE-001 PUDP identity refuses zero SHA placeholders", () => {
           },
         },
         migration: { fromSchema: 5, toSchema: 6, backupRequired: true, rollbackCompatible: true },
-      }),
+      }, Date.parse("2026-09-02T00:00:00.000Z")),
     /real digest|sha256/,
   );
 });
@@ -561,7 +561,7 @@ test("P51-UPDATE-001 PUDP/1 rejects latest.json and mutable releases", () => {
           },
         },
         migration: { fromSchema: 5, toSchema: 6, backupRequired: true, rollbackCompatible: true },
-      }),
+      }, Date.parse("2026-09-02T00:00:00.000Z")),
     /immutable|latest/,
   );
   const chosen = selectHighestAppRelease(

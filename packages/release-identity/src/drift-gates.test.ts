@@ -85,11 +85,12 @@ test("verify:evidence reports BLOCKED, not FAIL, when it cannot evaluate at all"
   assert.match(script, /drift-assertions\.jsonl/);
 });
 
-test("a scheduled workflow runs the drift probes, so drift is found without a user report", () => {
+test("the retired project keeps the drift probes runnable by hand but not scheduled (D-083)", () => {
   const workflow = join(ROOT, ".github", "workflows", "drift-probes.yml");
   assert.ok(existsSync(workflow), ".github/workflows/drift-probes.yml must exist");
   const source = readFileSync(workflow, "utf8");
-  assert.match(source, /cron:/, "the drift workflow must be scheduled, not only manual");
+  assert.doesNotMatch(source, /cron:/, "an unmaintained project must not run daily probes nobody reads");
+  assert.match(source, /workflow_dispatch:/, "the drift workflow must stay runnable by hand");
   assert.match(source, /pnpm verify:drift/, "the drift workflow must run the probes");
 });
 
